@@ -9,7 +9,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "Emanuel Luis" }]
 dependencies = [
     "boto3>=1.43.123",
-    "duckdb==2.0.0",
+    "duckdb==2.0.1",
     "httpx>=0.28.1",
     "prometheus-client>=0.23",
     "psycopg[binary]>=3.3",
@@ -21,7 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # The runner calls dbt only as a subprocess; the image installs this extra, CI lint does not.
-dbt = ["dbt-core==1.12.6", "dbt-clickhouse==1.10.3"]
+dbt = ["dbt-core==1.12.7", "dbt-clickhouse==1.10.3"]
 
 [project.scripts]
 retail-pricing = "retail_pricing.cli:app"
