@@ -13,7 +13,7 @@ x-app-build: &app-build
 
 services:
   oltp:
-    image: postgres:18.6-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    image: postgres:18.7-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
     profiles: [core]
     mem_limit: 1280m
     shm_size: 256m
@@ -51,7 +51,7 @@ services:
       retries: 30
 
   control-db:
-    image: postgres:18.6-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    image: postgres:18.7-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
     profiles: [core]
     mem_limit: 256m
     command: ["postgres", "-c", "shared_buffers=32MB", "-c", "work_mem=4MB", "-c", "max_connections=40"]
@@ -70,7 +70,7 @@ services:
       retries: 30
 
   s3:
-    image: rustfs/rustfs:1.0.4@sha256:ed9210d6411d77ffceb70d94b964a3cb7d225983368bc25bebe01e995293dcc2
+    image: rustfs/rustfs:1.0.6@sha256:ee717072290bec9b11abfc0365f8310b00df1cd9b3639943edae47bdef05044a
     profiles: [core]
     # 384m was OOM-killed while ClickHouse read sale_line at SF10 (DECISIONS 145). Without a
     # restart a dead S3 leaves the load retrying until the NiFi read timeout.
@@ -95,7 +95,7 @@ services:
       start_period: 5s
 
   clickhouse:
-    image: clickhouse/clickhouse-server:26.3.62.3@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a
+    image: clickhouse/clickhouse-server:26.10.11.12@sha256:2a2381abe12f844a12ab33cc950095097f08e285eb2d321dd7be83b7a4c9356a
     profiles: [core]
     mem_limit: 2304m
     # Not root: the entrypoint would chown the read-only data mount and exit.
@@ -227,7 +227,7 @@ services:
       retries: 6
 
   prometheus:
-    image: prom/prometheus:v3.15.1@sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
     profiles: [monitoring]
     mem_limit: 384m
     command:
@@ -249,7 +249,7 @@ services:
       retries: 30
 
   grafana:
-    image: grafana/grafana:13.2.5@sha256:9f7aa1e1e3246aade5792d35a738049f7f32f89cd51d1956cf426a4e86268a84
+    image: grafana/grafana:13.3.1@sha256:0615ec4fbd4072004b7d86b46ded63013a74b7d6eb1119273dd89e8fa25c13cf
     profiles: [monitoring]
     mem_limit: 320m
     environment:
@@ -294,7 +294,7 @@ services:
   # The exporters log in as the `exporter` roles (pg_monitor only) that `oltp load` and
   # `control init` create; until then they serve pg_up 0.
   pg-exporter-oltp:
-    image: prometheuscommunity/postgres-exporter:v0.20.1@sha256:ac5ec343104fae0e2d84a27bb8d69b38430a11910c5382cad85d478d2bab713e
+    image: prometheuscommunity/postgres-exporter:v0.21.1@sha256:3b8e05a84282cd1199ad2fb6c66f362738bf4c68c1547d8f4226a34a7dd6d8d7
     profiles: [monitoring]
     mem_limit: 64m
     environment:
@@ -309,7 +309,7 @@ services:
       retries: 12
 
   pg-exporter-control:
-    image: prometheuscommunity/postgres-exporter:v0.20.1@sha256:ac5ec343104fae0e2d84a27bb8d69b38430a11910c5382cad85d478d2bab713e
+    image: prometheuscommunity/postgres-exporter:v0.21.1@sha256:3b8e05a84282cd1199ad2fb6c66f362738bf4c68c1547d8f4226a34a7dd6d8d7
     profiles: [monitoring]
     mem_limit: 64m
     environment:
